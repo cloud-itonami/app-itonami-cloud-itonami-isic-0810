@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0810
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityquarrystonesupply.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0810")
+  (:iri-base "https://itonami.cloud/ns/community-quarry-stone-supply#")
+
+  (class :community-quarry-stone-supply/QuarryExtractionIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:community-quarry-stone-supply/DomainGovernedArtifact])
+    (:primary-key :community-quarry-stone-supply/entityId)
+    (:required [:community-quarry-stone-supply/entityId :community-quarry-stone-supply/intakeBatchCode :community-quarry-stone-supply/materialGrade :community-quarry-stone-supply/volumeCubicMeters :community-quarry-stone-supply/scheduledExtractionDate :community-quarry-stone-supply/intakeStatus :community-quarry-stone-supply/operatorBadgeId])
+    (:invariant "Every QuarryExtractionIntake must be linked to at least one active MineSafetyAssessment and one active QuarryGovernorPolicy before approval.")
+    (:meaning "Enforces that no extraction intake proceeds without a valid safety assessment and governor policy compliance."))
+
+  (class :community-quarry-stone-supply/MineSafetyAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-quarry-stone-supply/DomainGovernedArtifact])
+    (:primary-key :community-quarry-stone-supply/entityId)
+    (:required [:community-quarry-stone-supply/entityId :community-quarry-stone-supply/jurisdictionCode :community-quarry-stone-supply/blastSafetyRating :community-quarry-stone-supply/geologicalRiskScore :community-quarry-stone-supply/lastInspectionDate :community-quarry-stone-supply/complianceDeadline :community-quarry-stone-supply/assessmentValid])
+    (:invariant "The royaltyAmount on a StoneConsignment must be non-negative and must match the computed value from the governing QuarryGovernorPolicy's roy")
+    (:meaning "Ensures royalty amounts are accurately tracked and distributed for every stone consignment shipment."))
+
+  (class :community-quarry-stone-supply/StoneConsignment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-quarry-stone-supply/DomainGovernedArtifact])
+    (:primary-key :community-quarry-stone-supply/entityId)
+    (:required [:community-quarry-stone-supply/entityId :community-quarry-stone-supply/consignmentTrackingCode :community-quarry-stone-supply/destinationSiteId :community-quarry-stone-supply/shippedVolumeCubicMeters :community-quarry-stone-supply/royaltyAmount :community-quarry-stone-supply/dispatchedAt :community-quarry-stone-supply/deliveredAt])
+    (:invariant "A QuarryRoboticsUnit with autonomousModeEnabled=true must have a linked MineSafetyAssessment with geologicalRiskScore below the QuarryGovern")
+    (:meaning "Prevents robotic units from operating when geological risk exceeds the governor policy threshold."))
+
+  (class :community-quarry-stone-supply/QuarryRoboticsUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:community-quarry-stone-supply/DomainGovernedArtifact])
+    (:primary-key :community-quarry-stone-supply/entityId)
+    (:required [:community-quarry-stone-supply/entityId :community-quarry-stone-supply/unitModel :community-quarry-stone-supply/operationalStatus :community-quarry-stone-supply/telemetryUptimeSeconds :community-quarry-stone-supply/lastCalibrationDate :community-quarry-stone-supply/autonomousModeEnabled])
+    (:invariant "Once an ExtractionAuditLedgerEntry is recorded, its eventHash, recordedAt, and actorIdentity fields must never change; only new entries may")
+    (:meaning "Guarantees that extraction audit entries cannot be modified after recording, preserving operational transparency."))
+
+  (class :community-quarry-stone-supply/QuarryGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:community-quarry-stone-supply/DomainGovernedArtifact])
+    (:primary-key :community-quarry-stone-supply/entityId)
+    (:required [:community-quarry-stone-supply/entityId :community-quarry-stone-supply/policyName :community-quarry-stone-supply/maxDailyExtractionVolume :community-quarry-stone-supply/safetyThresholdScore :community-quarry-stone-supply/royaltyDistributionRate :community-quarry-stone-supply/policyEffectiveFrom :community-quarry-stone-supply/policyActive])
+    (:invariant "A MineSafetyAssessment's jurisdictionCode must match the jurisdiction of the quarry site; cross-jurisdiction reuse is prohibited.")
+    (:meaning "Ensures that mine safety assessments are scoped to their specific jurisdiction and cannot be reused across boundaries."))
+
+  (class :community-quarry-stone-supply/ExtractionAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-quarry-stone-supply/DomainGovernedArtifact])
+    (:primary-key :community-quarry-stone-supply/entityId)
+    (:required [:community-quarry-stone-supply/entityId :community-quarry-stone-supply/ledgerSequenceNumber :community-quarry-stone-supply/eventHash :community-quarry-stone-supply/recordedAt :community-quarry-stone-supply/actorIdentity :community-quarry-stone-supply/eventCategory])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit ledger entry recording a specific extraction event, ensuring transparency and traceability of all quarry operations."))
+
+  (relation :community-quarry-stone-supply/quarrySiteHasExtractionIntake
+    (:from :community-quarry-stone-supply/QuarryExtractionIntake)
+    (:to :community-quarry-stone-supply/QuarryRoboticsUnit)
+    (:foreign-key :community-quarry-stone-supply/entityId))
+
+  (relation :community-quarry-stone-supply/extractionIntakeRequiresSafetyAssessment
+    (:from :community-quarry-stone-supply/QuarryExtractionIntake)
+    (:to :community-quarry-stone-supply/MineSafetyAssessment)
+    (:foreign-key :community-quarry-stone-supply/entityId))
+
+  (relation :community-quarry-stone-supply/extractionIntakeProducesConsignment
+    (:from :community-quarry-stone-supply/QuarryExtractionIntake)
+    (:to :community-quarry-stone-supply/StoneConsignment)
+    (:foreign-key :community-quarry-stone-supply/entityId))
+
+  (relation :community-quarry-stone-supply/governorPolicyGovernsExtractionIntake
+    (:from :community-quarry-stone-supply/QuarryGovernorPolicy)
+    (:to :community-quarry-stone-supply/QuarryExtractionIntake)
+    (:foreign-key :community-quarry-stone-supply/entityId))
+
+  (relation :community-quarry-stone-supply/extractionIntakeRecordedInAuditLedger
+    (:from :community-quarry-stone-supply/QuarryExtractionIntake)
+    (:to :community-quarry-stone-supply/ExtractionAuditLedgerEntry)
+    (:foreign-key :community-quarry-stone-supply/entityId))
+
+  (action :community-quarry-stone-supply/approve-extraction-intake
+    (:target :community-quarry-stone-supply/QuarryExtractionIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a pending extraction intake after verifying that a valid MineSafetyAssessment exists and the QuarryGovernorPolicy thresholds are met."))
+
+  (action :community-quarry-stone-supply/dispatch-stone-consignment
+    (:target :community-quarry-stone-supply/StoneConsignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches an approved stone consignment shipment, updating its status to in-transit and appending an audit ledger entry."))
+
+  (action :community-quarry-stone-supply/activate-robotics-unit
+    (:target :community-quarry-stone-supply/QuarryRoboticsUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a quarry robotics unit for autonomous extraction, verifying calibration currency and enabling telemetry monitoring."))
+
+  (action :community-quarry-stone-supply/renew-mine-safety-assessment
+    (:target :community-quarry-stone-supply/MineSafetyAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renews an expired or soon-to-expire mine safety assessment by scheduling a new inspection and updating the compliance deadline."))
+
+  (action :community-quarry-stone-supply/suspend-governor-policy
+    (:target :community-quarry-stone-supply/QuarryGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Suspends an active quarry governor policy, halting automated extraction approvals until the policy is reactivated."))
+
+  (action :community-quarry-stone-supply/append-audit-ledger-entry
+    (:target :community-quarry-stone-supply/ExtractionAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the extraction audit ledger, recording the event hash and actor identity for full traceability."))
+
+)
