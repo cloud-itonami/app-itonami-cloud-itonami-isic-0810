@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-081-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0810",
+  "ontologySha256": "c601663a3a05c6c58555e2d1cc647663124e70e265d6eb738d0f88816f95c749",
+  "ontologyMetadataSha256": "f07c1a75c9ffe98e9ba9355a0c2ccd787e5048e91ee6b4d2e8dc788c289e5c07",
+  "sdkTreeSha256": "bcac0acac7d4e8f3687a7fa6b7f35f201f08ae237ae0057de55c518f921095f4",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f751d4ef0831bf43b9fe2a4433dfe20784142e3f3b5c71cd41754ecdc94ea22b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3568f924ef6726307f3d8e3f3b47f6849c05864d7a5252657055498a29537f4d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "83f4805757770c77613265c883924fa17770002f5259aebb2a141c333b5f61e2"
+    },
+    {
+      "path": "sdk/ontology/actions/activateRoboticsUnit.ts",
+      "sha256": "4be693f6148f1adb3baed77efafb2602fdf98834abaf4082a87fd32b9907a73a"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "a2b8dffa6a86a2a08973692b9b12a34d7762274c926065659ec5a3230cfad5d3"
+    },
+    {
+      "path": "sdk/ontology/actions/approveExtractionIntake.ts",
+      "sha256": "c59616b0e4c631db27ac1ed7a266e69b3df6a2c6f6d4a63f2aa4be7744b83459"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchStoneConsignment.ts",
+      "sha256": "1be528da2301bda18baede47b684851223e3d5602c060196a683b70c6af1bca9"
+    },
+    {
+      "path": "sdk/ontology/actions/renewMineSafetyAssessment.ts",
+      "sha256": "57616e8ba34cdfde586557aca49302bd006416afe69c05cf3ee9a2928a88c485"
+    },
+    {
+      "path": "sdk/ontology/actions/suspendGovernorPolicy.ts",
+      "sha256": "31329799c4ffb5748ce63db97611706c39ef65f70a8a19669ac75beb35a4869c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8d4c949389968293548b081b9589f664c0660535f08aeb645493f3450357c525"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4b6ccaff6c091a4ad5fdf282be6fbb47424468743327344f820c6216a5f29352"
+    },
+    {
+      "path": "sdk/ontology/objects/ExtractionAuditLedgerEntry.ts",
+      "sha256": "04d01405de16fd6c63dee92e175cfc5843ab01dd99ddc075b4bebe1e6599367b"
+    },
+    {
+      "path": "sdk/ontology/objects/MineSafetyAssessment.ts",
+      "sha256": "aa7d319716ea9af268bb63904732e5f7a600374aa6e707e17221d120b7f8a45a"
+    },
+    {
+      "path": "sdk/ontology/objects/QuarryExtractionIntake.ts",
+      "sha256": "cf9f415f86d233188b2c50809c06ca4298724f7abf43d30b7207ce0519328d32"
+    },
+    {
+      "path": "sdk/ontology/objects/QuarryGovernorPolicy.ts",
+      "sha256": "2be6d96faadd040af24d4aca8d01c1db97e9636bc2b43c36d660628ec083f157"
+    },
+    {
+      "path": "sdk/ontology/objects/QuarryRoboticsUnit.ts",
+      "sha256": "eeae8976f615ec75c4b58eefaf07a91e6a4b5904c3eee5de2642271f9ad6d729"
+    },
+    {
+      "path": "sdk/ontology/objects/StoneConsignment.ts",
+      "sha256": "0e2a4bfabadec7bbc31bb07d0068ca14570b0112b5cb73761b2efc394f1c2490"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
