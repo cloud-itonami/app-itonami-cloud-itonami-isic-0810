@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QuarryExtractionIntake } from './QuarryExtractionIntake.js';
+import type { Isic0810ConceptNode } from './Isic0810ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QuarryGovernorPolicy {
+export namespace Isic0810CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxDailyExtractionVolume'
-    | 'policyActive'
-    | 'policyEffectiveFrom'
-    | 'policyName'
-    | 'royaltyDistributionRate'
-    | 'safetyThresholdScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedIntakes: QuarryExtractionIntake.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0810ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,15 +58,15 @@ export namespace QuarryGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace QuarryGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'MaxDailyExtractionVolume'
+     *   display name: 'MappingRelation'
      */
-    readonly maxDailyExtractionVolume: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyEffectiveFrom'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyEffectiveFrom: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoyaltyDistributionRate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly royaltyDistributionRate: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SafetyThresholdScore'
-     */
-    readonly safetyThresholdScore: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace QuarryGovernorPolicy {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QuarryGovernorPolicy, QuarryGovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0810CrosswalkEdge, Isic0810CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QuarryGovernorPolicy.Props = keyof QuarryGovernorPolicy.Props,
-  > = $Osdk.Instance<QuarryGovernorPolicy, OPTIONS, K>;
+    K extends keyof Isic0810CrosswalkEdge.Props = keyof Isic0810CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0810CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QuarryGovernorPolicy.Props = keyof QuarryGovernorPolicy.Props,
+    K extends keyof Isic0810CrosswalkEdge.Props = keyof Isic0810CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QuarryGovernorPolicy extends $ObjectTypeDefinition {
+export interface Isic0810CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QuarryGovernorPolicy';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0810CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QuarryGovernorPolicy.ObjectSet;
-    props: QuarryGovernorPolicy.Props;
-    linksType: QuarryGovernorPolicy.Links;
-    strictProps: QuarryGovernorPolicy.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'QuarryGovernorPolicy';
-    description: 'A governance policy enforced by the Quarry Governor to regulate extraction throughput, safety thresholds, and royalty distribution across the quarry operation.';
-    displayName: 'Quarry Governor Policy';
+    objectSet: Isic0810CrosswalkEdge.ObjectSet;
+    props: Isic0810CrosswalkEdge.Props;
+    linksType: Isic0810CrosswalkEdge.Links;
+    strictProps: Isic0810CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0810CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0810 concepts to external registries.';
+    displayName: 'ISIC-0810 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface QuarryGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedIntakes: $ObjectMetadata.Link<QuarryExtractionIntake, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic0810ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,15 +193,15 @@ export interface QuarryGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface QuarryGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxDailyExtractionVolume'
+       *   display name: 'MappingRelation'
        */
-      maxDailyExtractionVolume: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyActive'
+       *   display name: 'OntologyVerificationState'
        */
-      policyActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyEffectiveFrom'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyEffectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'TargetConceptCode'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoyaltyDistributionRate'
+       *   display name: 'TargetSchemeCode'
        */
-      royaltyDistributionRate: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SafetyThresholdScore'
-       */
-      safetyThresholdScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface QuarryGovernorPolicy extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.QuarryGovernorPolicy';
+    rid: 'ri.Isic0810CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QuarryGovernorPolicy = {
+export const Isic0810CrosswalkEdge = {
   type: 'object',
-  apiName: 'QuarryGovernorPolicy',
+  apiName: 'Isic0810CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QuarryGovernorPolicy',
+    rid: 'ri.Isic0810CrosswalkEdge',
   },
-} satisfies QuarryGovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as QuarryGovernorPolicy;
+} satisfies Isic0810CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0810CrosswalkEdge;
