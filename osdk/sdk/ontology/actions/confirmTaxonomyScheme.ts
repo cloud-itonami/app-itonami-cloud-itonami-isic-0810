@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace suspendGovernorPolicy {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +40,6 @@ export namespace suspendGovernorPolicy {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,41 +53,35 @@ export namespace suspendGovernorPolicy {
       nullable: false;
       type: 'string';
     };
-    maxDailyExtractionVolume: {
-      displayName: 'MaxDailyExtractionVolume';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    policyActive: {
-      displayName: 'PolicyActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    policyEffectiveFrom: {
-      displayName: 'PolicyEffectiveFrom';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    policyName: {
-      displayName: 'PolicyName';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    royaltyDistributionRate: {
-      displayName: 'RoyaltyDistributionRate';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    safetyThresholdScore: {
-      displayName: 'SafetyThresholdScore';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +98,32 @@ export namespace suspendGovernorPolicy {
   };
 
   /**
-   * Suspends an active quarry governor policy, halting automated extraction approvals until the policy is reactivated.
+   * Confirm ISIC-0810 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly maxDailyExtractionVolume: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyEffectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly royaltyDistributionRate?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly safetyThresholdScore: ActionParam.PrimitiveType<'integer'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace suspendGovernorPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Suspends an active quarry governor policy, halting automated extraction approvals until the policy is reactivated.
+     * Confirm ISIC-0810 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: suspendGovernorPolicy.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<suspendGovernorPolicy.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Suspends an active quarry governor policy, halting automated extraction approvals until the policy is reactivated.
+ * Confirm ISIC-0810 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} maxDailyExtractionVolume
- * @param {ActionParam.PrimitiveType<"boolean">} [policyActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [policyEffectiveFrom]
- * @param {ActionParam.PrimitiveType<"string">} policyName
- * @param {ActionParam.PrimitiveType<"double">} [royaltyDistributionRate]
- * @param {ActionParam.PrimitiveType<"integer">} safetyThresholdScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface suspendGovernorPolicy extends ActionDefinition<suspendGovernorPolicy.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'suspendGovernorPolicy';
-    description: 'Suspends an active quarry governor policy, halting automated extraction approvals until the policy is reactivated.';
-    displayName: 'Suspend Governor Policy';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-0810 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      QuarryGovernorPolicy: {
+      Isic0810SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: suspendGovernorPolicy.ParamsDefinition;
-    rid: 'ri.action.suspend-governor-policy';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'suspend-governor-policy';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: suspendGovernorPolicy.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'suspendGovernorPolicy';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'suspend-governor-policy';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const suspendGovernorPolicy: suspendGovernorPolicy = {
-  apiName: 'suspendGovernorPolicy',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'suspend-governor-policy',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

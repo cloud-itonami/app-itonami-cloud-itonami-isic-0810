@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QuarryExtractionIntake } from './QuarryExtractionIntake.js';
+import type { Isic0810SchemeEntry } from './Isic0810SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QuarryRoboticsUnit {
+export namespace Isic0810Receipt {
   export type PropertyKeys =
-    | 'autonomousModeEnabled'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCalibrationDate'
-    | 'operationalStatus'
-    | 'telemetryUptimeSeconds'
-    | 'unitModel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly roboticsUnit: $SingleLinkAccessor<QuarryExtractionIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0810SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutonomousModeEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly autonomousModeEnabled: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace QuarryRoboticsUnit {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace QuarryRoboticsUnit {
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'ReceiptId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TelemetryUptimeSeconds'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly telemetryUptimeSeconds: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitModel'
+     *   display name: 'RootCid'
      */
-    readonly unitModel: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace QuarryRoboticsUnit {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QuarryRoboticsUnit, QuarryRoboticsUnit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0810Receipt, Isic0810Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QuarryRoboticsUnit.Props = keyof QuarryRoboticsUnit.Props,
-  > = $Osdk.Instance<QuarryRoboticsUnit, OPTIONS, K>;
+    K extends keyof Isic0810Receipt.Props = keyof Isic0810Receipt.Props,
+  > = $Osdk.Instance<Isic0810Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QuarryRoboticsUnit.Props = keyof QuarryRoboticsUnit.Props,
+    K extends keyof Isic0810Receipt.Props = keyof Isic0810Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QuarryRoboticsUnit extends $ObjectTypeDefinition {
+export interface Isic0810Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QuarryRoboticsUnit';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0810Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QuarryRoboticsUnit.ObjectSet;
-    props: QuarryRoboticsUnit.Props;
-    linksType: QuarryRoboticsUnit.Links;
-    strictProps: QuarryRoboticsUnit.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'QuarryRoboticsUnit';
-    description: 'A robotic extraction or processing unit deployed at the quarry site, monitored by the Quarry Governor for autonomous operation.';
-    displayName: 'Quarry Robotics Unit';
+    objectSet: Isic0810Receipt.ObjectSet;
+    props: Isic0810Receipt.Props;
+    linksType: Isic0810Receipt.Links;
+    strictProps: Isic0810Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0810Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0810.';
+    displayName: 'ISIC-0810 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface QuarryRoboticsUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      roboticsUnit: $ObjectMetadata.Link<QuarryExtractionIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0810SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AutonomousModeEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      autonomousModeEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface QuarryRoboticsUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface QuarryRoboticsUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'ReceiptId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TelemetryUptimeSeconds'
+       *   display name: 'RepositoryAnchorId'
        */
-      telemetryUptimeSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitModel'
+       *   display name: 'RootCid'
        */
-      unitModel: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface QuarryRoboticsUnit extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.QuarryRoboticsUnit';
+    rid: 'ri.Isic0810Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QuarryRoboticsUnit = {
+export const Isic0810Receipt = {
   type: 'object',
-  apiName: 'QuarryRoboticsUnit',
+  apiName: 'Isic0810Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QuarryRoboticsUnit',
+    rid: 'ri.Isic0810Receipt',
   },
-} satisfies QuarryRoboticsUnit & { internalDoNotUseMetadata: { rid: string } } as QuarryRoboticsUnit;
+} satisfies Isic0810Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0810Receipt;
